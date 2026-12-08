@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FinDash product leadership, market visualization, and SEC filing intelligence case study.">
+  <title>FinDash | Product and Engineering Case Study</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#top">FinDash</a>
+    <nav aria-label="Case study">
+      <a href="#direction">Product direction</a>
+      <a href="#experience">Product walkthrough</a>
+      <a href="#release">Release</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#stack">Tech stack</a>
+      <a href="https://github.com/adamwwardak/FinDash-web">GitHub</a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="label">NYU graduate team project</p>
+        <h1 id="title">FinDash</h1>
+        <p class="lead">A market research workspace that connects a 3D overview, strategy backtesting, and cited SEC filing research.</p>
+      </div>
+      <aside class="role" aria-label="Project role">
+        <p class="label">My role</p>
+        <h2>Product lead and GraphRAG engineer</h2>
+        <p>I drove a six-person team’s product direction, made the market constellation the center of the product, contributed to the design of every feature the team workshopped, and led delivery. I built the filing intelligence engine and integrated its citations into the app. The course later used FinDash as the model project for the following class.</p>
+      </aside>
+    </section>
+    <ul class="stack-tags" aria-label="Core technologies">
+      <li>TypeScript</li><li>React</li><li>Three.js</li><li>Python</li><li>Django REST Framework</li><li>Azure SQL</li><li>Neo4j</li>
+    </ul>
+    <figure class="hero-image">
+      <img src="assets/release-landing.webp" width="1914" height="967" alt="FinDash public landing page with the 3D market constellation and the free-tier chat assistant">
+      <figcaption>The public landing page. Sectors wrap around the constellation, the vertical axis counts days to each company’s next earnings report, and the chat assistant is open on the right.</figcaption>
+    </figure>
+
+    <section class="section" id="direction" aria-labelledby="direction-title">
+      <div class="section-intro">
+        <p class="label">Product leadership</p>
+        <h2 id="direction-title">A shared research workflow</h2>
+        <p>The team designed FinDash around a decision retail investors already make. Start with a company, inspect what changed, then decide whether to follow it, compare a strategy, or read the underlying filing. We workshopped each feature together, and I contributed to the design of every one.</p>
+        <p>The market constellation began as Yukang Luo’s 3D visualization for options data. I proposed turning it into the landing page, named it the market constellation, and arranged the rest of the product around it, so the asset panel, the backtest overlay, and the chat all open on top of the same view of the market. The team adapted his design into that centerpiece and built the surrounding features.</p>
+        <p>I created the FinDash Research GitHub organization, coordinated the design and engineering work around that experience, drove the project to completion, and followed through on issues that crossed workstreams, including authentication, database setup, and filing chat.</p>
+        <p>Teammates implemented the features their commits show, including the asset search and news experience, the market and strategy visualizations, and major parts of the application and deployment. My own engineering centered on the filing intelligence path described below.</p>
+      </div>
+      <div class="decision-list">
+        <article><h3>The market as the landing page</h3><p>Every tracked company sat in one 3D view, so a visitor saw sector, earnings timing, size, and price movement before choosing a company.</p></article>
+        <article><h3>Public exploration</h3><p>The market overview, search, asset panels, and news feed gave visitors a useful experience before sign-in.</p></article>
+        <article><h3>A continuous workspace</h3><p>The company remained the point of reference as an investor moved from the constellation to asset details, watchlists, or a backtest.</p></article>
+        <article><h3>Shipped scope</h3><p>Available equity data supported three strategy legs. Full options-chain analytics depended on market data beyond the project budget.</p></article>
+      </div>
+      <details class="personas">
+        <summary>Product audiences and release scope</summary>
+        <dl>
+          <div><dt>Casual investor</dt><dd>Scan the market and news, then save a watchlist after sign-in.</dd></div>
+          <div><dt>Options trader</dt><dd>Search assets and explore concepts such as implied volatility in chat. Live options chains depended on paid data.</dd></div>
+          <div><dt>Finance-curious learner</dt><dd>Inspect an asset and experiment with historical equity strategies in the same workspace.</dd></div>
+          <div><dt>Portfolio manager</dt><dd>Track assets, inspect filing evidence, and compare the three strategy legs.</dd></div>
+        </dl>
+      </details>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="section-intro">
+        <p class="label">Product walkthrough</p>
+        <h2 id="experience-title">Market exploration and strategy testing</h2>
+        <p>The screenshots come from the team’s deployed application and appear in the final project report, except the H20 chat pair, which comes from the original frontend running locally with an example response.</p>
+      </div>
+      <div class="wide-feature">
+        <div class="section-intro">
+          <h3>Market constellation</h3>
+          <p>Sector controls horizontal position, days to earnings set height, and a square-root transform of log market cap sets radius. The visual also encodes price changes in color and the magnitude of sentiment in a glow. The height axis is drawn on a dome in 10-day bands, gold for earnings already reported and cyan for upcoming ones, and the gold band at the bottom is the drop zone that starts a backtest. Hovering a bubble after sign-in shows the company’s price, change, market cap, beta, sentiment score, and earnings timing.</p>
+        </div>
+        <figure>
+          <img src="assets/release-constellation.webp" width="1899" height="873" alt="Signed-in FinDash constellation with a hover card for Walt Disney showing price, change, market cap, beta, sentiment and earnings timing" loading="lazy">
+          <figcaption>Hover card for Walt Disney over the signed-in constellation.</figcaption>
+        </figure>
+      </div>
+      <div class="wide-feature">
+        <div class="section-intro">
+          <h3>Asset details and watchlist</h3>
+          <p>Clicking a bubble or searching for a ticker opens the same panel. It brings together historical closes, P/E and PEG, RSI and beta, short interest, and ownership. Signed-in readers can save the selected asset and reopen or reorder their list. Django stores the list in Azure SQL.</p>
+        </div>
+        <figure>
+          <img src="assets/release-asset-detail.webp" width="1912" height="900" alt="Micron asset panel with price history, valuation, momentum and ownership above the constellation" loading="lazy">
+          <figcaption>The asset panel for Micron, opened from a bubble click.</figcaption>
+        </figure>
+      </div>
+      <div class="wide-feature">
+        <div class="section-intro">
+          <h3>Market news and ticker context</h3>
+          <p>Finnhub supplied the news. Azure OpenAI helped score sentiment and connect articles to tickers. The sentiment shading scales each story against the strongest positive or negative score in the feed, so the most bearish story is always the deepest red and the most bullish the deepest green, even when the day’s scores cluster. Hovering a story changes the adjacent ticker context to its companies.</p>
+        </div>
+        <figure>
+          <img src="assets/release-news.webp" width="1916" height="961" alt="FinDash news feed with red and green sentiment shading, impacted stocks and top signals" loading="lazy">
+          <figcaption>Bearish stories shade red and bullish stories green, and the side panel shows impacted stocks and the day’s strongest signals.</figcaption>
+        </figure>
+      </div>
+      <div class="wide-feature">
+        <div class="section-intro">
+          <h3>Strategy ribbons</h3>
+          <p>Dragging an asset into the vortex opened the strategy viewer. The simulator invests the buy-and-hold allocation on day one. Its weekly and monthly strategies divide their respective budgets over the first trading day of each period. Django uses cached daily closes or Yahoo Finance and returns value, deployed capital, profit or loss, and return. The Three.js ribbons expand into their component legs and stay on screen while the reader adjusts the date window.</p>
+        </div>
+        <figure class="release-image">
+          <img src="assets/release-vortex.webp" width="1600" height="739" alt="FinDash release strategy overlay above the market constellation with the component ribbons expanded" loading="lazy">
+          <figcaption>A Berkshire Hathaway backtest from April 2022 to May 2025, drawn over the constellation with the buy-and-hold, weekly, and monthly legs expanded.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="filing" aria-labelledby="filing-title">
+      <div class="section-intro">
+        <p class="label">Engineering contribution</p>
+        <h2 id="filing-title">Filing answers with inspectable evidence</h2>
+        <p>I built the filing engine, ported its retrieval and synthesis path to Django, and added citation rendering in React. Each citation preserves the ticker, reporting period, section, passage, and SEC link. When filing coverage is thin, the chat can return a labeled general answer. General chat can also call market and strategy tools for quotes, search, asset details, and backtests.</p>
+      </div>
+      <div class="filing-layout">
+        <div class="evidence-copy">
+          <h3>NVIDIA H20 export restrictions</h3>
+          <p>In the example, NVIDIA reported a $4.5 billion charge tied to excess H20 inventory and purchase obligations after new U.S. export licensing requirements reduced demand.</p>
+          <details>
+            <summary>Inspect the filing evidence</summary>
+            <p>“we incurred a $4.5 billion charge in the first quarter of fiscal year 2026”</p>
+            <p>The passage appears verbatim in Item 1A of the filing.</p>
+            <p><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm">NVIDIA fiscal 2026 Form 10-K, Item 1A</a></p>
+          </details>
+          <p><a href="https://github.com/adamwwardak/filing-intel-engine">Filing Intelligence Engine case study</a></p>
+        </div>
+        <div class="chat-pair">
+          <figure>
+            <img src="assets/chat-answer.webp" width="344" height="395" alt="FinDash chat question and NVIDIA answer with citation marker" loading="lazy">
+            <figcaption>Example answer, running locally</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/chat-evidence.webp" width="344" height="395" alt="Expanded citation displaying the filing period, section, evidence, and SEC source link" loading="lazy">
+            <figcaption>Expanded source citation</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="wide-feature">
+        <figure>
+          <img src="assets/release-filing-chat.webp" width="1299" height="891" alt="FinDash release view with a signed-in filing-graph answer about NVIDIA's biggest filing risks and a numbered citation" loading="lazy">
+          <figcaption>The signed-in chat answering “What are NVDA’s biggest filing risks?” from the filing graph.</figcaption>
+        </figure>
+      </div>
+      <div class="wide-feature">
+        <div class="section-intro">
+          <h3>Filing graph</h3>
+          <p>The answers come from the Neo4j graph that the engine builds, which holds 57,104 nodes and 125,764 relationships. In the rendering below, filings sit on the middle ring grouped by sector, the 53 risk concepts on the inner ring, and the 3,131 named entities on the outer ring near the filings that mention them.</p>
+        </div>
+        <figure class="square-figure">
+          <img src="assets/filing-graph-full.webp" width="2200" height="2200" alt="Radial rendering of the complete filing graph with filings grouped by sector, risk concepts in the center, and named entities around the edge" loading="lazy">
+          <figcaption>All 57,104 nodes and 125,764 relationships of the project graph.</figcaption>
+        </figure>
+        <div class="section-intro">
+          <p>Zoomed in to one filing, this query returns NVIDIA’s fiscal 2026 10-K and three of its risk mentions tied to the H20 export licensing requirement. Each mention links to its risk concept and to named entities such as H20, China, and the U.S. government. The two DRIFTED_ON edges mark concepts whose disclosure language moved past the drift cutoff since the previous filing.</p>
+        </div>
+        <figure>
+          <img src="assets/neo4j-h20-graph.webp" width="2000" height="1230" alt="Neo4j Browser showing NVIDIA's fiscal 2026 10-K connected to three risk mentions, three risk concepts, five named entities, and two drift edges" loading="lazy">
+          <figcaption>Neo4j Browser query result from the project graph, with 14 nodes and 15 relationships.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="release" aria-labelledby="release-title">
+      <div class="section-intro">
+        <p class="label">Release and feedback</p>
+        <h2 id="release-title">From prototype to a working release</h2>
+        <p>The early GraphRAG prototype produced unreliable answers. I rebuilt it as distinct intent, retrieval, and synthesis components, then ported it into Django. A per-request Neo4j driver resolved intermittent failures caused by sharing an async connection across event loops.</p>
+        <p>The team hardened the Azure build, routing, and session setup for deployment. All 112 Django backend tests pass on the shipped commit, and two Playwright smoke tests cover the landing page and chatbot. GitHub Actions deployed the release branch to Azure App Service on every push, with 9 of 12 runs succeeding between April 29 and May 13, 2026. The standalone pipeline passed 41 tests, and two recorded live filing queries returned 10 citations each.</p>
+      </div>
+      <dl class="feedback">
+        <div><dt>Unique feedback responses</dt><dd>13</dd></div>
+        <div><dt>Average recommendation score</dt><dd>9.1 / 10</dd></div>
+        <div><dt>Respondents rating it 10</dt><dd>8</dd></div>
+      </dl>
+      <p class="feedback-note">Visual design received the most consistent praise. Three respondents reported mobile layout issues, and multiple people asked for clearer onboarding. Those findings set responsive layout fixes and onboarding as the next improvements.</p>
+    </section>
+
+    <section class="section" id="architecture" aria-labelledby="system-title">
+      <div class="section-intro">
+        <h2 id="system-title">System architecture</h2>
+        <p>React renders the market workspace and calls Django REST for account, pricing, watchlist, and backtest requests. Django uses Azure SQL for application state. Signed-in filing questions go through the GraphRAG module I ported from the engine into Django, which reads the Neo4j graph directly, and other questions go to Azure OpenAI chat with market and strategy tools. The engine runs separately and builds the graph. GitHub Actions deployed the combined application to Azure App Service.</p>
+      </div>
+      <figure class="ascii-figure">
+        <pre aria-label="FinDash architecture diagram">┌───────────────────────────────────────────────────────────────────┐
+│ Frontend · React 18, TypeScript, Three.js, Vite                   │
+│ ├── Market constellation and earnings dome                        │
+│ ├── Asset panel and watchlist drawer                              │
+│ ├── News feed with sentiment shading                              │
+│ ├── Backtest ribbons over the constellation                       │
+│ └── Chat with citation renderer                                   │
+└─────────────────────────────────┬─────────────────────────────────┘
+                                  │ JSON · JWT access token and refresh cookie
+┌─────────────────────────────────▼─────────────────────────────────┐
+│ Backend · Django REST Framework, Simple JWT, WhiteNoise           │
+│ ├── /api/auth/              login, refresh, sessions              │
+│ ├── /api/market-overview/   constellation data                    │
+│ ├── /api/asset/  /api/news/  /api/search/                         │
+│ ├── /api/watchlist/         saved assets and order                │
+│ ├── /api/backtest/position/ three strategy legs                   │
+│ └── /api/chat/              GraphRAG or chat with tools           │
+└─────────┬───────────────────────┬───────────────────────┬─────────┘
+          │                       │                       │
+┌─────────▼─────────┐   ┌─────────▼─────────┐   ┌─────────▼─────────┐
+│ Azure SQL         │   │ Market data       │   │ Filing research   │
+│ ├── Users         │   │ ├── Finnhub news  │   │ ├── Neo4j graph   │
+│ ├── Sessions      │   │ ├── Yahoo Finance │   │ ├── GraphRAG port │
+│ ├── Watchlists    │   │ └── Azure OpenAI  │   │ └── Azure OpenAI  │
+│ └── Price cache   │   │     sentiment     │   │     synthesis     │
+└───────────────────┘   └───────────────────┘   └─────────▲─────────┘
+                                                          │ builds
+                                   ┌──────────────────────┴─────────┐
+                                   │ Filing Intelligence Engine     │
+                                   │ ├── EDGAR ingestion            │
+                                   │ ├── MongoDB checkpoints        │
+                                   │ ├── Qdrant embeddings          │
+                                   │ └── 50 companies, 268 filings  │
+                                   └────────────────────────────────┘
+
+          Deployed to Azure App Service by GitHub Actions</pre>
+        <figcaption>The frontend, the Django API and its routes, the three backing services, and the separately run engine that builds the filing graph.</figcaption>
+      </figure>
+      <h3 id="stack">Tech stack</h3>
+      <dl class="system">
+        <div><dt>Experience</dt><dd>TypeScript, React 18, Three.js, Recharts, Vite</dd></div>
+        <div><dt>API and session handling</dt><dd>Python, Django 5.2, Django REST Framework, Simple JWT, WhiteNoise</dd></div>
+        <div><dt>State and market data</dt><dd>Azure SQL, SQLite, Finnhub, Yahoo Finance, yfinance</dd></div>
+        <div><dt>Filing intelligence</dt><dd>Neo4j, Cypher, MongoDB, Qdrant, Azure OpenAI</dd></div>
+        <div><dt>Verification</dt><dd>112 Django tests and 2 Playwright browser smoke tests</dd></div>
+        <div><dt>Delivery</dt><dd>GitHub Actions deploys of the release branch to Azure App Service</dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer>
+    <span>FinDash</span>
+    <a href="https://github.com/adamwwardak/FinDash-web">Project write-up</a>
+  </footer>
+</body>
+</html>
